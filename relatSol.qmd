@@ -1,0 +1,82 @@
+---
+title: "Trabalhando com SNPs"
+subtitle: "Hackaton - 1"
+author: "Ricardo da Fonseca"
+format:
+  html: default
+  pdf: default
+lang: pt-BR
+date: today
+editor: visual
+---
+
+## Importando os dados para o R
+
+Quando trabalhamos com grande volume de dados, como é o caso de SNPs em Melhoramento genético animal, as funções do pacote `readr` são mais eficientes, lendo os dados mais rapidamente e armazenando-os em um *tibble*, o qual é uma versão mais rápida e amigável do que o data frame do pacote base do R.
+
+Assim, para a leitura do arquivo de SNPs, a função *read_table* (em contraste com a read.table do pacote base) pode ser utilizada:
+
+```{r import}
+
+library(readr)
+
+snps<-read_table("snps.txt")
+head(snps, n = 3)
+summary(snps$chr)
+summary(snps$pos)
+```
+
+## Calculando as frequências alélicas
+
+No arquivos snps.txt, cada linha corresponde a um SNP, assim a frequência alélica deve ser calculada os 1468 SNPs. Para cada SNP, tem-se a informação de 1152 animais que correspondem a população para a qual as frequências alélicas serão calculadas. Uma possível solução seria:
+
+```{r freq}
+freqA1<-numeric()
+freq<-numeric()
+for(i in 1:nrow(snps)){
+  alelos<-apply(snps[i,4:length(snps)], MARGIN = 1, strsplit, split = "")
+  alelos<-unlist(alelos)
+  alelo1<-alelos[1]
+  freqA1<-1
+  for(j in 2:length(alelos)){
+    if(alelos[j] == alelo1){
+      freqA1<-freqA1 + 1
+    }
+  }
+  freqA1<-round(freqA1/length(alelos), 2)
+  freq<-c(freq, freqA1)
+}
+
+freqs<-data.frame(freqA1 = freq, freqA2 = 1-freq)
+head(freqs)
+
+```
+
+## Recodificando os genótipos
+
+O formato atual é chamado HapMap (Haplotype Map) e deve-se transformar para um formato semelhante ao VCF (Variant Call Format) e posteriormente em uma matriz numérica de doses.
+
+Para recodificar os genótipos para o formato semelhante ao VCF, sugere-se seguir o seguinte esquema para cada SNP:
+
+- homozigoto de referência: 0/0
+
+- heterozigoto: 0/1
+
+- homozigoto alternativo: 1/1.
+
+O alelo de referência será considerado o primeiro a ser lido para o SNP.
+
+```{r recod}
+hmtovcf<-function(hapmap){
+  5
+}
+```
+
+You can add options to executable code like this
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
