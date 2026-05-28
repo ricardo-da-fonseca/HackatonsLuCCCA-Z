@@ -1,0 +1,55 @@
+---
+title: "Trabalhando com SNPs"
+subtitle: "Hackaton - 1"
+author: "Ricardo da Fonseca"
+format:
+  html: default
+  pdf: default
+lang: pt-BR
+date: today
+editor: visual
+---
+
+## Problema
+
+Estou iniciando uma empresa para produzir avaliações genéticas para animais de produção. Já tenho controle sobre a maneira de trabalhar com dados fenotípicos e de pedigree, entretanto, ainda não tenho experiência em trabalhar com marcadores genéticos e dados de sequências.
+
+Para começar a construir meu conhecimento na área, adquiri um fragmento de um arquivo de dados genômicos (formato HapMap) e gostaria:
+
+1.  Colocar os dados para dentro do R;
+2.  Calcular as frequências alélicas em cada loco. A menor frequência entre os alelos do loco é conhecida como MAF (Minor Alelle Frequency). O alelo de maior frequência será considerado o alelo referência;
+3.  Transformar a identificação das bases (genótipos) em 0s e 1s separados por uma "/" (formato semelhante ao VCF (Variant Call Format));
+4.  Transformar o formato HapMap ou VCF em uma matriz numérica de doses para rodar no Wombat ou BLUPF90. As doses se referem a quantidade de alelos referência para cada loco (0, 1 ou 2).
+
+Você devem apresentar o script que utilizaram para solucionar o problema. Não se esqueçam de documentar pontos-chaves por meio de comentários nos scripts. Cada transformação deve ser realizada em um script.
+
+Os dados estão no arquivo snps.txt
+
+### Descrição do arquivo snps.txt
+
+**coluna 1:** identificação do SNP;
+
+**coluna 2:** identificação do cromossomo;
+
+**coluna 3:** posição no cromossomo;
+
+**colunas 4 - n:** identificação dos animais.
+
+Você receberá o arquivo snps.txt empacotado e compactado em um arquivo chamado *snps.tar.gz.* Para desempacotá-lo, no terminal, digite `tar -xvf snps.tar.gz` .
+
+## Regras
+
+1.  Para que haja possibilidade de haver duas soluções diferentes (o que seria bom para fomentar a discussão e o aprendizado), procure não trocar informações com o colega do outro grupo;
+2.  Não use a IA para resolver o problema, você deve usá-la para lhe ajudar em pontos onde tiver dúvida específicas, como sua assistente. Por exemplo, você pode usar a IA para te explicar o que é um SNP, relembrá-lo sobre frequência alélicas, etc.
+3.  Se o seu grupo não resolver o problema (ou parte dele), não se preocupe, traga a solução incompleta, pois discutiremos o que deu errado e porque a resolução não saiu. Isso faz parte do aprendizado também.
+4.  Entenda 100% do que está fazendo, você deve saber explicar os caminhos e funções utilizadas.
+
+## Data de Entrega
+
+A discussão das soluções será realizada no dia 04 de Junho às 8:30h
+
+## Grupos
+
+**Grupo 1:** Isabella, Lucca e Thainara
+
+**Grupo 2:** Caio e Isabel
