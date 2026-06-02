@@ -17,11 +17,12 @@ Quando trabalhamos com grande volume de dados, como é o caso de SNPs em Melhora
 Assim, para a leitura do arquivo de SNPs, a função *read_table* (em contraste com a read.table do pacote base) pode ser utilizada:
 
 ```{r import}
+#| message: false
 
 library(readr)
 
 snps<-read_table("snps.txt")
-head(snps, n = 3)
+head(snps[,1:8])
 summary(snps$chr)
 summary(snps$pos)
 ```
@@ -31,23 +32,36 @@ summary(snps$pos)
 No arquivos snps.txt, cada linha corresponde a um SNP, assim a frequência alélica deve ser calculada os 1468 SNPs. Para cada SNP, tem-se a informação de 1152 animais que correspondem a população para a qual as frequências alélicas serão calculadas. Uma possível solução seria:
 
 ```{r freq}
-freqA1<-numeric()
+
+alelos<-apply(snps[1:10,4:length(snps)], MARGIN = 1, strsplit, split = "")
+
 freq<-numeric()
-for(i in 1:nrow(snps)){
-  alelos<-apply(snps[i,4:length(snps)], MARGIN = 1, strsplit, split = "")
-  alelos<-unlist(alelos)
-  alelo1<-alelos[1]
+A1<-character()
+A2<-character()
+detect<-TRUE
+for(i in 1:length(alelos)){
+  #alelos<-apply(snps[i,4:length(snps)], MARGIN = 1, strsplit, split = "")
+  alelos[[i]]<-unlist(alelos[[i]])
+  alelo1<-alelos[[i]][1]
   freqA1<-1
-  for(j in 2:length(alelos)){
-    if(alelos[j] == alelo1){
+  for(j in 2:length(alelos[[i]])){
+    if(alelos[[i]][j] == alelo1){
       freqA1<-freqA1 + 1
+    }else{
+      if(detect){
+        alelo2<-alelos[[i]][j]
+        detect<-FALSE
+      }
     }
   }
-  freqA1<-round(freqA1/length(alelos), 2)
+  A1<-c(A1, alelo1)
+  A2<-c(A2, alelo2)
+  freqA1<-round(freqA1/length(alelos[[i]]), 2)
   freq<-c(freq, freqA1)
+  detect<-TRUE
 }
 
-freqs<-data.frame(freqA1 = freq, freqA2 = 1-freq)
+freqs<-data.frame(A1 = A1, freqA1 = freq, A2 = A2, freqA2 = 1-freq)
 head(freqs)
 
 ```

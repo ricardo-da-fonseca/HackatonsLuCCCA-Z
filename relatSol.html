@@ -104,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Data de Publicação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">27 de maio de 2026</p>
+      <p class="date">29 de maio de 2026</p>
     </div>
   </div>
   
@@ -123,39 +123,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>snps<span class="ot">&lt;-</span><span class="fu">read_table</span>(<span class="st">"snps.txt"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>
-── Column specification ────────────────────────────────────────────────────────
-cols(
-  .default = col_character(),
-  chr = col_double(),
-  pos = col_double()
-)
-ℹ Use `spec()` for the full column specifications.</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(snps, <span class="at">n =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>snps<span class="ot">&lt;-</span><span class="fu">read_table</span>(<span class="st">"snps.txt"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(snps[,<span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>])</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 1,155
+<pre><code># A tibble: 6 × 8
   SNP_name    chr    pos `4737CTUB1` `1017DTUB` `1018DTUB` `1019DTUB` `1022DTUB`
   &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;chr&gt;       &lt;chr&gt;      &lt;chr&gt;      &lt;chr&gt;      &lt;chr&gt;     
 1 ALGA0000…     1  52297 GG          GG         GG         GG         GG        
 2 ALGA0000…     1  79763 GG          GG         GG         GG         GG        
 3 ALGA0000…     1 209568 AA          AA         AA         AA         AA        
-# ℹ 1,147 more variables: `1025DTUB` &lt;chr&gt;, `1026DTUB` &lt;chr&gt;, `1027DTUB` &lt;chr&gt;,
-#   `1030DTUB` &lt;chr&gt;, `1032DTUB` &lt;chr&gt;, `1033DTUB` &lt;chr&gt;, `1034DTUB` &lt;chr&gt;,
-#   `1041DTUB` &lt;chr&gt;, `1046DTUB` &lt;chr&gt;, `1047DTUB` &lt;chr&gt;, `1048DTUB` &lt;chr&gt;,
-#   `1053DTUB` &lt;chr&gt;, `1055DTUB` &lt;chr&gt;, `1057DTUB` &lt;chr&gt;, `1058DTUB` &lt;chr&gt;,
-#   `1064DTUB` &lt;chr&gt;, `1088DTUB` &lt;chr&gt;, `1091DTUB` &lt;chr&gt;, `1103DTUB` &lt;chr&gt;,
-#   `1104DTUB` &lt;chr&gt;, `1115DTUB` &lt;chr&gt;, `1117DTUB` &lt;chr&gt;, `1118DTUB` &lt;chr&gt;,
-#   `1119DTUB` &lt;chr&gt;, `1126DTUB` &lt;chr&gt;, `1129DTUB` &lt;chr&gt;, `1136DTUB` &lt;chr&gt;, …</code></pre>
+4 ALGA0000…     1 292758 AA          AA         AA         AA         AA        
+5 ALGA0000…     1 747831 GG          GG         GG         GG         GG        
+6 ALGA0000…     1 761957 GG          GG         GG         GG         GG        </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(snps<span class="sc">$</span>chr)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(snps<span class="sc">$</span>chr)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
       1       1       1       1       1       1 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(snps<span class="sc">$</span>pos)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(snps<span class="sc">$</span>pos)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
     52297  34052070  72784494  80438597 127152858 180137558 </code></pre>
@@ -166,32 +152,44 @@ cols(
 <h2 class="anchored" data-anchor-id="calculando-as-frequências-alélicas">Calculando as frequências alélicas</h2>
 <p>No arquivos snps.txt, cada linha corresponde a um SNP, assim a frequência alélica deve ser calculada os 1468 SNPs. Para cada SNP, tem-se a informação de 1152 animais que correspondem a população para a qual as frequências alélicas serão calculadas. Uma possível solução seria:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>freqA1<span class="ot">&lt;-</span><span class="fu">numeric</span>()</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>freq<span class="ot">&lt;-</span><span class="fu">numeric</span>()</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(snps)){</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  alelos<span class="ot">&lt;-</span><span class="fu">apply</span>(snps[i,<span class="dv">4</span><span class="sc">:</span><span class="fu">length</span>(snps)], <span class="at">MARGIN =</span> <span class="dv">1</span>, strsplit, <span class="at">split =</span> <span class="st">""</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  alelos<span class="ot">&lt;-</span><span class="fu">unlist</span>(alelos)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  alelo1<span class="ot">&lt;-</span>alelos[<span class="dv">1</span>]</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  freqA1<span class="ot">&lt;-</span><span class="dv">1</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(alelos)){</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span>(alelos[j] <span class="sc">==</span> alelo1){</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>      freqA1<span class="ot">&lt;-</span>freqA1 <span class="sc">+</span> <span class="dv">1</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  freqA1<span class="ot">&lt;-</span><span class="fu">round</span>(freqA1<span class="sc">/</span><span class="fu">length</span>(alelos), <span class="dv">2</span>)</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  freq<span class="ot">&lt;-</span><span class="fu">c</span>(freq, freqA1)</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>freqs<span class="ot">&lt;-</span><span class="fu">data.frame</span>(<span class="at">freqA1 =</span> freq, <span class="at">freqA2 =</span> <span class="dv">1</span><span class="sc">-</span>freq)</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(freqs)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>alelos<span class="ot">&lt;-</span><span class="fu">apply</span>(snps[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,<span class="dv">4</span><span class="sc">:</span><span class="fu">length</span>(snps)], <span class="at">MARGIN =</span> <span class="dv">1</span>, strsplit, <span class="at">split =</span> <span class="st">""</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>freq<span class="ot">&lt;-</span><span class="fu">numeric</span>()</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>A1<span class="ot">&lt;-</span><span class="fu">character</span>()</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>A2<span class="ot">&lt;-</span><span class="fu">character</span>()</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>detect<span class="ot">&lt;-</span><span class="cn">TRUE</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(alelos)){</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">#alelos&lt;-apply(snps[i,4:length(snps)], MARGIN = 1, strsplit, split = "")</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  alelos[[i]]<span class="ot">&lt;-</span><span class="fu">unlist</span>(alelos[[i]])</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  alelo1<span class="ot">&lt;-</span>alelos[[i]][<span class="dv">1</span>]</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  freqA1<span class="ot">&lt;-</span><span class="dv">1</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(alelos[[i]])){</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span>(alelos[[i]][j] <span class="sc">==</span> alelo1){</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>      freqA1<span class="ot">&lt;-</span>freqA1 <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    }<span class="cf">else</span>{</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span>(detect){</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        alelo2<span class="ot">&lt;-</span>alelos[[i]][j]</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        detect<span class="ot">&lt;-</span><span class="cn">FALSE</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  A1<span class="ot">&lt;-</span><span class="fu">c</span>(A1, alelo1)</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  A2<span class="ot">&lt;-</span><span class="fu">c</span>(A2, alelo2)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  freqA1<span class="ot">&lt;-</span><span class="fu">round</span>(freqA1<span class="sc">/</span><span class="fu">length</span>(alelos[[i]]), <span class="dv">2</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  freq<span class="ot">&lt;-</span><span class="fu">c</span>(freq, freqA1)</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  detect<span class="ot">&lt;-</span><span class="cn">TRUE</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>freqs<span class="ot">&lt;-</span><span class="fu">data.frame</span>(<span class="at">A1 =</span> A1, <span class="at">freqA1 =</span> freq, <span class="at">A2 =</span> A2, <span class="at">freqA2 =</span> <span class="dv">1</span><span class="sc">-</span>freq)</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(freqs)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  freqA1 freqA2
-1   0.86   0.14
-2   0.86   0.14
-3   0.72   0.28
-4   0.81   0.19
-5   0.69   0.31
-6   0.88   0.12</code></pre>
+<pre><code>  A1 freqA1 A2 freqA2
+1  G   0.86  A   0.14
+2  G   0.86  A   0.14
+3  A   0.72  C   0.28
+4  A   0.81  G   0.19
+5  G   0.69  A   0.31
+6  G   0.88  A   0.12</code></pre>
 </div>
 </div>
 </section>
@@ -206,9 +204,9 @@ cols(
 </ul>
 <p>O alelo de referência será considerado o primeiro a ser lido para o SNP.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>hmtovcf<span class="ot">&lt;-</span><span class="cf">function</span>(hapmap){</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="dv">5</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>hmtovcf<span class="ot">&lt;-</span><span class="cf">function</span>(hapmap){</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="dv">5</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>You can add options to executable code like this</p>
 <div class="cell">
